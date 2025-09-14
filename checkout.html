@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+  <div class="checkout-page">
+    <h2>Checkout</h2>
+    
+    <div id="checkout-items" class="checkout-items"></div>
+
+    <div class="checkout-summary">
+        <p><strong>Total:</strong> Rs <span id="cartTotalPrice">0</span> <span id="cartTaxInfo" style="font-weight: normal; font-size: 0.9em;"></span></p>
+    </div>
+
+    <form id="checkout-form">
+      <h3>Shipping Details</h3>
+      <input type="text" placeholder="Full Name" required>
+      <input type="text" placeholder="Address" required>
+      <input type="tel" placeholder="Phone Number" required>
+      <button type="submit" class="checkout-button">Place Order</button>
+    </form>
+  </div>
+
+  <script src="checkout.js"></script>
+</body>
+</html>

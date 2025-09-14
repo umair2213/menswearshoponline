@@ -1,0 +1,123 @@
+/* === Checkout Page Styling === */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f2f2f2;
+  margin: 0;
+  padding: 20px;
+}
+
+form#checkout-form {
+  max-width: 800px;
+  margin: auto;
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.08);
+}
+
+.checkout-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.checkout-item img {
+  border-radius: 6px;
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+
+.checkout-item div {
+  flex: 1;
+}
+
+.checkout-item p {
+  margin: 4px 0;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.quantity-controls button {
+  background-color: #e0e0e0;
+  border: none;
+  padding: 6px 12px;
+  font-size: 18px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.quantity-controls button:hover {
+  background-color: #d0d0d0;
+}
+
+.quantity {
+  min-width: 24px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.subtotal {
+  font-weight: bold;
+  color: #333;
+}
+
+/* Summary Box */
+.summary {
+  border-top: 2px solid #eee;
+  margin-top: 30px;
+  padding-top: 20px;
+  text-align: right;
+}
+
+.summary p {
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+.summary p strong {
+  font-size: 18px;
+  color: #000;
+}
+
+/* Submit Button */
+button[type="submit"] {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background 0.2s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #43a047;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .checkout-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .checkout-item img {
+    width: 100%;
+    height: auto;
+  }
+
+  .summary {
+    text-align: left;
+  }
+}

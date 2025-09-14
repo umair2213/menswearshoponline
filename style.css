@@ -1,0 +1,710 @@
+/* ==========================================================================
+   General Reset & Base Styles
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #1f637e;
+  padding-top: 0px;
+}
+
+/* ==========================================================================
+   Header Section
+   ========================================================================== */
+
+/* Top Fixed Header */
+header {
+  background-color: #1e1e2f;
+  color: white;
+  padding-bottom: 0px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Header Top Line */
+.header-top {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  padding: 0;
+  flex-wrap: nowrap;
+  z-index: 1000;
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+/* Logo Styling */
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Search Bar inside Header */
+.search-bar {
+  position: absolute;
+  top: 0;
+  left: 40px;
+  padding: 8px 16px;
+  border-radius: 0px;
+  border: 1px solid #090909;
+  width: 50px;
+  font-size: 10px;
+}
+
+/* Right-Aligned Button Container in Header */
+.button-container {
+  position: absolute;
+  right: 40px;
+}
+
+/* ==========================================================================
+   Navigation Bar
+   ========================================================================== */
+
+.nav-bar {
+  display: flex;
+  justify-content: center;
+  background-color: #292941;
+  padding: 12px 0;
+  gap: 25px;
+  margin-top: 60px;
+  z-index: 999;
+}
+
+.nav-bar a {
+  text-decoration: none;
+  color: white;
+  background-color: #3a3a5a;
+  padding: 10px 20px;
+  border-radius: 6px;
+  transition: background-color 0.3s;
+}
+
+.nav-bar a:hover {
+  background-color: #52527a;
+}
+
+/* ==========================================================================
+   Icon Buttons & Cart/Sign-In Button Group
+   ========================================================================== */
+
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px;
+  background: transparent;
+}
+
+.icon-button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px;
+  cursor: pointer;
+  color: #efe8e8;
+  transition: color 0.3s ease, transform 0.2s ease;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.icon-button i {
+  font-size: 20px;
+}
+
+.icon-button span {
+  margin-top: 3px;
+  font-size: 12px;
+}
+
+/* Dropdown Sign-in Button */
+.icon-button.dropdown {
+  flex-direction: row;
+  gap: 4px;
+}
+
+/* Dropdown Arrow */
+.dropdown-icon {
+  font-size: 5px;
+  align-self: flex-end;
+}
+
+/* Hover & Active Effects */
+.icon-button:hover {
+  color: #007BFF;
+  transform: scale(1.05);
+}
+
+.icon-button.active {
+  color: #0056b3;
+  font-weight: bold;
+}
+
+/* Tooltip Styling */
+.icon-button::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #070707;
+  color: white;
+  padding: 4px 6px;
+  font-size: 11px;
+  white-space: nowrap;
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.icon-button:hover::after {
+  opacity: 1;
+}
+
+/* Responsive Adjustments for Icon Buttons */
+@media (max-width: 500px) {
+  .button-group {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .icon-button {
+    flex-direction: row;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .icon-button span {
+    margin-left: 8px;
+    margin-top: 0;
+  }
+
+  .icon-button.dropdown {
+    justify-content: space-between;
+  }
+}
+
+/* ==========================================================================
+   Carousel Section
+   ========================================================================== */
+
+.slide {
+  margin-top: auto;
+  background-color: rgb(151, 247, 246);
+}
+
+.carousel-inner {
+  max-width: 1000px;
+  height: 500px;
+  overflow: hidden;
+  margin: auto;
+  padding: 25px 0px 40px;
+  border-radius: 20px;
+}
+
+.carousel-item img {
+  width: 800px;
+  height: 400px;
+  border-radius: 20px;
+  margin: auto;
+  opacity: 80%;
+}
+
+.carousel-indicators {
+  position: absolute;
+  bottom: -8px !important;
+  gap: 12px;
+}
+
+.carousel-indicators [data-bs-target] {
+  height: 8px !important;
+  width: 8px !important;
+  border-radius: 50%;
+  background-color: rgb(12, 11, 12);
+}
+
+/* ==========================================================================
+   Service Section
+   ========================================================================== */
+
+.service {
+  background-color: #f9f9f9;
+  padding: 15px 200px;
+  text-align: center;
+}
+
+.service-wrap {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.service-list {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 10px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-list:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.service-list i {
+  font-size: 30px;
+  color: #007bff;
+  margin-bottom: 15px;
+}
+
+.service-list-item p {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.service-list-item span {
+  font-size: 14px;
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .service-wrap {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .service-list {
+    width: 10%;
+  }
+}
+
+/* ==========================================================================
+   Form Messages
+   ========================================================================== */
+
+.form-message {
+  font-size: 13px;
+  margin-top: 8px;
+  color: red;
+}
+
+.form-message.success {
+  color: green;
+}
+
+.form-message.error {
+  color: red;
+}
+
+/* ==========================================================================
+   Toast Notification
+   ========================================================================== */
+
+#toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  background-color: #4caf50;
+  color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  display: none;
+  z-index: 9999;
+  font-family: sans-serif;
+  transition: opacity 0.3s ease;
+}
+
+/* ==========================================================================
+   Product Card Styling
+   ========================================================================== */
+
+/* Product container layout */
+.product-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  /* gap between product cards */
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Individual product card */
+.product-card {
+  width: 220px;
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Image styling inside product card */
+.product-image {
+  position: relative;
+  overflow: hidden;
+  height: 250px;
+  /* fixed height for image container */
+  width: auto;
+}
+
+.product-image img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  /* maintain aspect ratio without cropping */
+  display: flex;
+  transition: transform 0.4s ease;
+  border-bottom: 1px solid #eee;
+}
+
+/* Zoom image on hover */
+.product-card:hover .product-image img {
+  transform: scale(1.1);
+}
+
+/* Price overlay on image */
+.overlay {
+  position: absolute;
+  bottom: -40px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  transition: bottom 0.3s ease;
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 10px 0;
+}
+
+.price {
+  color: #fff;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* Slide-up price on hover */
+.product-card:hover .overlay {
+  bottom: 0;
+}
+
+/* Product name styling */
+.product-name {
+  font-family: italic, sans-serif;
+  font-size: 15px;
+  color: #222;
+  margin-top: 2px;
+  font-weight: 600;
+  text-align: center;
+  padding: 12px;
+  transition: color 0.3s ease;
+}
+
+.product-card:hover .product-name {
+  color: #007bff;
+}
+
+
+/* ==========================================================================
+   Category Buttons (e.g., All Products Page)
+   ========================================================================== */
+
+.category-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 0px;
+  padding: 59px;
+}
+
+.category-buttons button {
+  padding: 12px 22px;
+  background: linear-gradient(135deg, #6f00ff, #9b00e8);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.category-buttons button:hover {
+  background: linear-gradient(135deg, #5700c9, #8200b6);
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+}
+
+
+/* See More Button */
+.see-more {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 200px;
+  cursor: pointer;
+  margin-top: 250px;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+  display: block;
+  margin: 0 auto;
+}
+
+.see-more:hover {
+  background-color: #0056b3;
+}
+
+.category-section {
+  text-align: center;
+}
+
+.product-category {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  justify-content: space-around;
+  margin: 0px;
+  padding: 0px;
+}
+
+
+
+/* Price Sorting */
+#priceSort {
+  padding: 10px 16px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, #ff6b6b, #ff4757);
+  color: rgb(9, 9, 9);
+  font-size: 14px;
+  font-weight: bold;
+  margin: 0px 800px 0px;
+  display: block;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(6, 6, 6, 0.2);
+  appearance: none;
+  transition: background 0.3s ease, background-color 0.3s ease;
+}
+
+#priceSort:hover {
+  background: linear-gradient(135deg, #f4eeee, #d63031);
+  transform: scale(1.03);
+}
+
+
+/* Cart Dropdown */
+.cart-dropdown {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  width: 300px;
+  max-height: 400px;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  overflow-y: auto;
+  z-index: 9999;
+}
+
+.cart-items {
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  color: black;
+}
+
+.cart-item img {
+  width: 50px;
+  height: 50px;
+  border-radius: 6px;
+  margin-right: 10px;
+  object-fit: cover;
+}
+
+.cart-item-info {
+  flex-grow: 1;
+}
+
+.cart-item-info p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.cart-item-remove {
+  color: red;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  margin-top: 10px;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+  color: black;
+}
+
+.checkout-button {
+  margin-top: 10px;
+  background-color: #007bff;
+  color: white;
+  padding: 8px 12px;
+  width: 100%;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.checkout-button:hover {
+  background-color: #0056b3;
+}
+
+
+/* Checkout Page Styles */
+.checkout-page {
+  max-width: 800px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.checkout-items {
+  margin-bottom: 30px;
+}
+
+.checkout-item {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid #eee;
+  padding: 15px 0;
+}
+
+.checkout-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.checkout-summary {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+#checkout-form input {
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.checkout-button {
+  width: 100%;
+  background-color: #28a745;
+  color: white;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.checkout-button:hover {
+  background-color: #218838;
+}
+
+
+/* Footer Styling */
+.footer {
+  background-color: #6a4c9c;
+  /* Purple background */
+  color: #fff;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.footer-logo a {
+  font-size: 24px;
+  font-weight: bold;
+  color: #fff;
+  text-decoration: none;
+}
+
+.footer-links a {
+  color: #f5a623;
+  /* Light gold color for links */
+  margin: 0 15px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-links a:hover {
+  color: #fff;
+  /* Change to white on hover */
+  text-decoration: underline;
+}
+
+.footer-social .social-icon {
+  font-size: 18px;
+  margin: 0 10px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.footer-social .social-icon:hover {
+  color: #f5a623;
+  /* Change to gold color on hover */
+}
+
+.footer-bottom {
+  font-size: 12px;
+  margin-top: 10px;
+  border-top: 1px solid #9b6eaf;
+  /* Light purple border */
+  padding-top: 10px;
+}

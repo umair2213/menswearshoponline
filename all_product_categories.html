@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Categories</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="form_style.css">
+    <!-- <link rel="stylesheet" href="productindex.css"> -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="header-top">
+            <input type="text" class="search-bar" placeholder="Search products..." />
+            <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">Men's Wear</a></div>
+
+            <div class="button-container">
+                <div class="button-group">
+                    <!-- cart -->
+                        <div class="dropdown-wrapper">
+                        <div class="icon-button" id="cartToggle">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Cart</span>
+                        </div>
+
+                        <!-- Cart Dropdown -->
+                        <div class="cart-dropdown" id="cartDropdown" style="display: none;">
+                            <div class="cart-items" id="cartItemsContainer">
+                            <p style="text-align: center;">Cart is empty</p>
+                            </div>
+                            <div class="cart-total">
+                            <span>Total:</span>
+                            <span id="cartTotalPrice">Rs 0</span>
+                            </div>
+                            <button class="checkout-button" onclick="goToCheckout()">Ready to Checkout</button>
+                        </div>
+                        </div>
+                    <div class="icon-button"><i class="fas fa-heart"></i><span>Wishlist</span></div>
+
+                    <div class="dropdown-wrapper">
+                        <div class="icon-button dropdown" id="userDropdownToggle">
+                            <i class="fas fa-user"></i>
+                            <i class="fas fa-chevron-down dropdown-icon"></i>
+                        </div>
+                        
+                    <!-- Dropdown Form -->
+                    <div class="dropdown-form" id="dropdownForm" style="display: none;">
+                      <!-- Login Form -->
+                      <form id="loginForm">
+                        <input type="text" name="username" placeholder="Username or Gmail" required>
+                        <div class="password-field">
+                            <input type="password" name="password" placeholder="Password" id="loginPassword" required>
+                            <i class="fas fa-eye toggle-password" onclick="togglePassword('loginPassword', this)"></i>
+                        </div>
+                        <div class="form-message" id="loginMessage"></div> <!-- Feedback -->
+                        <button type="submit">Log In</button>
+                        <!-- <p class="switch-form">Don't have an account? <a href="#" id="showSignup">Sign Up</a></p> -->
+                        <p class="switch-form">
+                         <a href="#" id="showForgot">Forgot Password?</a><br>
+                         Don't have an account? <a href="#" id="showSignup">Sign Up</a>
+                        </p>
+                    </form>
+
+
+
+                      <!-- Signup Form (Hidden Initially) -->
+                      <form id="signupForm" style="display: none;">
+                        <input type="email" name="email" placeholder="Gmail" required>
+                        <input type="text" name="username" placeholder="Username" required>
+                        <div class="password-field">
+                            <input type="password" name="password" placeholder="Password" id="signupPassword" required>
+                            <i class="fas fa-eye toggle-password" onclick="togglePassword('signupPassword', this)"></i>
+                        </div>
+                        <div class="password-field">
+                            <input type="password" name="confirm_password" placeholder="Confirm Password" id="confirmPassword" required>
+                        </div>
+                        <div class="form-message" id="signupMessage"></div> <!-- Feedback -->
+                        <button type="submit">Sign Up</button>
+                        <p class="switch-form">Already have an account? <a href="#" id="showLogin">Log In</a></p>
+                      </form>
+
+                      <!-- Forgot Password Form (Hidden Initially) -->
+                      <form id="forgotForm" style="display: none;">
+                        <input type="email" name="forgot_email" placeholder="Enter your Gmail" required>
+                        <div class="form-message" id="forgotMessage"></div>
+                        <button type="submit">Send Reset Link</button>
+                        <p class="switch-form"><a href="#" id="backToLogin">Back to Login</a></p>
+                      </form>
+
+
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="category-buttons" style="text-align:center; margin-top: 20px;">
+        <button onclick="filterCategory('shirts')">Shirts</button>
+        <button onclick="filterCategory('pants')">Pants</button>
+        <button onclick="filterCategory('suits')">Suits</button>
+        <button onclick="filterCategory('accessories')">Accessories</button>
+    </div>
+    <select id="priceSort" onchange="sortProducts()">
+    <option value="asc">Price: Low to High</option>
+    <option value="desc">Price: High to Low</option>
+</select>
+
+
+    <section class="product-category">
+        <div class="category-section" id="category-products">
+            <h2>All Products</h2>
+            <div class="product-container"></div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script src="productscript.js"></script>
+    <script src="cart.js"></script>
+</body>
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-logo">
+            <a href="index.html" class="footer-logo-link">Men's Wear</a>
+        </div>
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Contact: 03272399349</a>
+        </div>
+        <div class="footer-social">
+            <a href="https://www.facebook.com" class="social-icon"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.twitter.com" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.instagram.com" class="social-icon"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Men's Wear. All rights reserved.</p>
+    </div>
+</footer>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="productindex.css" />
+  <link rel="stylesheet" href="form_style.css" />
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    rel="stylesheet"
+  />
+  <title>Product Detail</title>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <!-- Wrap in a form -->
+      <form id="searchForm" class="search-form">
+        <div class="search-wrapper">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-bar"
+            placeholder="Search products..."
+          />
+        </div>
+      </form>
+
+      <div class="logo">
+        <a href="index.html" style="text-decoration: none; color: inherit;">Men's Wear</a>
+      </div>
+
+      <div class="button-container">
+        <div class="button-group">
+          <!-- Cart -->
+          <div class="dropdown-wrapper">
+            <div class="icon-button" id="cartToggle">
+              <i class="fas fa-shopping-cart"></i>
+              <span>Cart</span>
+            </div>
+
+            <!-- Cart Dropdown (hidden initially) -->
+            <div class="cart-dropdown" id="cartDropdown" style="display: none;">
+              <!-- Cart items will be dynamically added here -->
+              <div class="cart-items" id="cartItemsContainer">
+                <p style="text-align: center;">Cart is empty</p>
+              </div>
+              <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalPrice">Rs 0</span>
+              </div>
+              <button class="checkout-button" onclick="goToCheckout()">Ready to Checkout</button>
+            </div>
+          </div>
+
+          <!-- Wishlist -->
+          <div class="icon-button" data-tooltip="View your wishlist">
+            <i class="fas fa-heart"></i>
+            <span>Wishlist</span>
+          </div>
+
+          <!-- Sign In Dropdown -->
+          <div class="dropdown-wrapper">
+            <div
+              class="icon-button dropdown"
+              id="userDropdownToggle"
+              data-tooltip="Sign in or manage account"
+            >
+              <i class="fas fa-user"></i>
+              <i class="fas fa-chevron-down dropdown-icon"></i>
+            </div>
+
+            <!-- Dropdown Form -->
+            <div class="dropdown-form" id="dropdownForm" style="display: none;">
+              <!-- Login Form -->
+              <form id="loginForm">
+                <input type="text" name="username" placeholder="Username or Gmail" required />
+                <div class="password-field">
+                  <input
+                    type="password"
+                    name="password"
+                    placeholder="Password"
+                    id="loginPassword"
+                    required
+                  />
+                  <i
+                    class="fas fa-eye toggle-password"
+                    onclick="togglePassword('loginPassword', this)"
+                  ></i>
+                </div>
+                <div class="form-message" id="loginMessage"></div>
+                <button type="submit">Log In</button>
+                <p class="switch-form">
+                  <a href="#" id="showForgot">Forgot Password?</a><br />
+                  Don't have an account? <a href="#" id="showSignup">Sign Up</a>
+                </p>
+              </form>
+
+              <!-- Signup Form -->
+              <form id="signupForm" style="display: none;">
+                <input type="email" name="email" placeholder="Gmail" required />
+                <input type="text" name="username" placeholder="Username" required />
+                <div class="password-field">
+                  <input
+                    type="password"
+                    name="password"
+                    placeholder="Password"
+                    id="signupPassword"
+                    required
+                  />
+                  <i
+                    class="fas fa-eye toggle-password"
+                    onclick="togglePassword('signupPassword', this)"
+                  ></i>
+                </div>
+                <div class="password-field">
+                  <input
+                    type="password"
+                    name="confirm_password"
+                    placeholder="Confirm Password"
+                    id="confirmPassword"
+                    required
+                  />
+                </div>
+                <div class="form-message" id="signupMessage"></div>
+                <button type="submit">Sign Up</button>
+                <p class="switch-form">
+                  Already have an account? <a href="#" id="showLogin">Log In</a>
+                </p>
+              </form>
+
+              <!-- Forgot Password Form -->
+              <form id="forgotForm" style="display: none;">
+                <input
+                  type="email"
+                  name="forgot_email"
+                  placeholder="Enter your Gmail"
+                  required
+                />
+                <div class="form-message" id="forgotMessage"></div>
+                <button type="submit">Send Reset Link</button>
+                <p class="switch-form"><a href="#" id="backToLogin">Back to Login</a></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Product Detail Section -->
+  <section class="product-detail">
+    <div class="product-info">
+      <div class="product-image">
+        <img src="img/product.jpg" alt="Product Image" />
+      </div>
+      <div class="details">
+        <div class="details-content">
+          <h2 class="product-name">My Product</h2>
+          <p class="product-description">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. <br />
+            Vivamus nec massa nec justo dapibus tincidunt.
+          </p>
+          <div class="size-selection">
+            <label>Size:</label>
+            <div class="size-buttons">
+              <button class="size-btn">S</button>
+              <button class="size-btn">M</button>
+              <button class="size-btn">L</button>
+            </div>
+          </div>
+          <div class="product-price">
+            <label for="product-price">Price:</label>
+          </div>
+          <button
+            id="addToCartBtn"
+            class="add-to-cart-btn"
+            onclick="addToCart()"
+            disabled
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Similar Products Section -->
+  <section class="similar-products-section">
+    <div class="similar-products">
+      <h3>Similar Products</h3>
+      <div class="product-container">
+        <!-- Similar products go here dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+  <script src="productscript.js"></script>
+  <script src="cart.js"></script>
+  <script src="checkout.js"></script>
+  <script>
+    function goToCheckout() {
+      window.location.href = "checkout.html";
+    }
+  </script>
+</body>
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-logo">
+            <a href="index.html" class="footer-logo-link">Men's Wear</a>
+        </div>
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Contact: 03272399349</a>
+        </div>
+        <div class="footer-social">
+            <a href="https://www.facebook.com" class="social-icon"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.twitter.com" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.instagram.com" class="social-icon"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Men's Wear. All rights reserved.</p>
+    </div>
+</footer>
+</html>
