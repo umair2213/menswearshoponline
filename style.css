@@ -14,190 +14,12 @@ body {
 }
 
 /* ==========================================================================
-   Header Section
+   Header Section, Navigation Bar, Icon Buttons & Cart/Sign-In Button Group
+   -- MOVED to header.css (single shared stylesheet used by every page so
+   the header never diverges between pages again). See header.css for
+   header, .header-top, .logo, .search-bar, .button-container,
+   .button-group, .icon-button*, .nav-bar and their responsive rules.
    ========================================================================== */
-
-/* Top Fixed Header */
-header {
-  background-color: #1e1e2f;
-  color: white;
-  padding-bottom: 0px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-}
-
-/* Header Top Line */
-.header-top {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  padding: 0;
-  flex-wrap: nowrap;
-  z-index: 1000;
-  margin-top: 10px;
-  padding-top: 10px;
-}
-
-/* Logo Styling */
-.logo {
-  font-size: 24px;
-  font-weight: bold;
-  text-align: center;
-}
-
-/* Search Bar inside Header */
-.search-bar {
-  position: absolute;
-  top: 0;
-  left: 40px;
-  padding: 8px 16px;
-  border-radius: 0px;
-  border: 1px solid #090909;
-  width: 50px;
-  font-size: 10px;
-}
-
-/* Right-Aligned Button Container in Header */
-.button-container {
-  position: absolute;
-  right: 40px;
-}
-
-/* ==========================================================================
-   Navigation Bar
-   ========================================================================== */
-
-.nav-bar {
-  display: flex;
-  justify-content: center;
-  background-color: #292941;
-  padding: 12px 0;
-  gap: 25px;
-  margin-top: 60px;
-  z-index: 999;
-}
-
-.nav-bar a {
-  text-decoration: none;
-  color: white;
-  background-color: #3a3a5a;
-  padding: 10px 20px;
-  border-radius: 6px;
-  transition: background-color 0.3s;
-}
-
-.nav-bar a:hover {
-  background-color: #52527a;
-}
-
-/* ==========================================================================
-   Icon Buttons & Cart/Sign-In Button Group
-   ========================================================================== */
-
-.button-group {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding: 10px;
-  background: transparent;
-}
-
-.icon-button {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 6px;
-  cursor: pointer;
-  color: #efe8e8;
-  transition: color 0.3s ease, transform 0.2s ease;
-  background: transparent;
-  border: none;
-  outline: none;
-}
-
-.icon-button i {
-  font-size: 20px;
-}
-
-.icon-button span {
-  margin-top: 3px;
-  font-size: 12px;
-}
-
-/* Dropdown Sign-in Button */
-.icon-button.dropdown {
-  flex-direction: row;
-  gap: 4px;
-}
-
-/* Dropdown Arrow */
-.dropdown-icon {
-  font-size: 5px;
-  align-self: flex-end;
-}
-
-/* Hover & Active Effects */
-.icon-button:hover {
-  color: #007BFF;
-  transform: scale(1.05);
-}
-
-.icon-button.active {
-  color: #0056b3;
-  font-weight: bold;
-}
-
-/* Tooltip Styling */
-.icon-button::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  bottom: -26px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #070707;
-  color: white;
-  padding: 4px 6px;
-  font-size: 11px;
-  white-space: nowrap;
-  border-radius: 4px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-  z-index: 1;
-}
-
-.icon-button:hover::after {
-  opacity: 1;
-}
-
-/* Responsive Adjustments for Icon Buttons */
-@media (max-width: 500px) {
-  .button-group {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .icon-button {
-    flex-direction: row;
-    justify-content: flex-start;
-    width: 100%;
-  }
-
-  .icon-button span {
-    margin-left: 8px;
-    margin-top: 0;
-  }
-
-  .icon-button.dropdown {
-    justify-content: space-between;
-  }
-}
 
 /* ==========================================================================
    Carousel Section
@@ -244,7 +66,10 @@ header {
 
 .service {
   background-color: #f9f9f9;
-  padding: 15px 200px;
+  /* Was a fixed 200px side padding regardless of viewport width, which on
+     narrow screens left almost no room for content and forced horizontal
+     scrolling. Scales with the viewport instead, with a sane cap. */
+  padding: 15px clamp(16px, 8vw, 200px);
   text-align: center;
 }
 
@@ -294,7 +119,11 @@ header {
   }
 
   .service-list {
-    width: 10%;
+    /* Was 10% of the now-column-stacked container -- far too narrow to fit
+       the icon/text and effectively invisible/clipped. A stacked card
+       should take most of the available width instead. */
+    width: 90%;
+    max-width: 320px;
   }
 }
 
@@ -429,13 +258,25 @@ header {
    Category Buttons (e.g., All Products Page)
    ========================================================================== */
 
+/* Wraps the category filter buttons and the price-sort dropdown so they sit
+   in the same row (sort pushed to the end via margin-left: auto) and wrap
+   to a stacked layout on narrow screens instead of overflowing. */
+.category-filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 0 20px;
+}
+
 .category-buttons {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 0px;
-  padding: 59px;
+  padding: 20px 0;
 }
 
 .category-buttons button {
@@ -463,14 +304,17 @@ header {
   background-color: #007bff;
   color: white;
   border: none;
-  padding: 10px 200px;
+  /* Was a fixed 200px side padding (~400px+ of padding alone), which forced
+     the button -- and the centered column it sits in -- wider than any
+     mobile viewport, causing horizontal overflow site-wide. */
+  padding: 12px 40px;
   cursor: pointer;
-  margin-top: 250px;
   border-radius: 6px;
   font-size: 16px;
   transition: background-color 0.3s ease;
   display: block;
-  margin: 0 auto;
+  margin: 24px auto 0;
+  max-width: 90%;
 }
 
 .see-more:hover {
@@ -502,8 +346,11 @@ header {
   color: rgb(9, 9, 9);
   font-size: 14px;
   font-weight: bold;
-  margin: 0px 800px 0px;
-  display: block;
+  /* Pushed to the end of .category-filter-row instead of a fixed pixel
+     offset (which placed it at a hardcoded x=800 regardless of viewport
+     width, causing horizontal overflow on mobile/tablet). */
+  margin: 0 0 0 auto;
+  max-width: 100%;
   cursor: pointer;
   box-shadow: 0 4px 8px rgba(6, 6, 6, 0.2);
   appearance: none;
@@ -515,83 +362,22 @@ header {
   transform: scale(1.03);
 }
 
+@media (max-width: 600px) {
+  .category-filter-row {
+    justify-content: center;
+  }
 
-/* Cart Dropdown */
-.cart-dropdown {
-  position: absolute;
-  top: 40px;
-  right: 0;
-  width: 300px;
-  max-height: 400px;
-  background-color: white;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  padding: 15px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  overflow-y: auto;
-  z-index: 9999;
+  #priceSort {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 280px;
+  }
 }
 
-.cart-items {
-  max-height: 250px;
-  overflow-y: auto;
-}
 
-.cart-item {
-  display: flex;
-  align-items: center;
-  margin-bottom: 10px;
-  color: black;
-}
-
-.cart-item img {
-  width: 50px;
-  height: 50px;
-  border-radius: 6px;
-  margin-right: 10px;
-  object-fit: cover;
-}
-
-.cart-item-info {
-  flex-grow: 1;
-}
-
-.cart-item-info p {
-  margin: 0;
-  font-size: 13px;
-}
-
-.cart-item-remove {
-  color: red;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.cart-total {
-  display: flex;
-  justify-content: space-between;
-  font-weight: bold;
-  margin-top: 10px;
-  border-top: 1px solid #eee;
-  padding-top: 10px;
-  color: black;
-}
-
-.checkout-button {
-  margin-top: 10px;
-  background-color: #007bff;
-  color: white;
-  padding: 8px 12px;
-  width: 100%;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.checkout-button:hover {
-  background-color: #0056b3;
-}
-
+/* Cart Dropdown -- MOVED to header.css (single shared stylesheet). The
+   checkout-page's own green .checkout-button (below) stays here since
+   checkout.html does not load header.css. */
 
 /* Checkout Page Styles */
 .checkout-page {

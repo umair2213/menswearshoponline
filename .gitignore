@@ -1,0 +1,5 @@
+# Real SMTP credentials — never commit actual mail secrets
+mail_config.php
+
+# Real DB credentials — never commit actual DB secrets (see db_config.sample.php)
+db_config.php

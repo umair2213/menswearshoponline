@@ -2,19 +2,31 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Search Results | YourShop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <title>Search Results | Men's Wear</title>
+
+  <!-- Font Awesome (used by header icons: cart, wishlist, user dropdown) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Shared site styles (same as index.html / all_product_categories.html) -->
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="form_style.css">
+  <!-- Shared header/nav styling (single source of truth across all pages) -->
+  <link rel="stylesheet" href="header.css">
+
   <style>
-    body {
-      font-family: Arial, sans-serif;
+    /* Page-specific styles for the results grid only; header/nav/footer come
+       from style.css so this page matches the rest of the site. */
+    .search-results-page {
       padding: 20px;
-      background-color: #f9f9f9;
     }
 
-    h1 {
+    .search-results-page h1 {
       color: #333;
       text-align: center;
       margin-bottom: 30px;
+      font-size: 1.6rem;
     }
 
     #resultsContainer {
@@ -23,30 +35,9 @@
       gap: 20px;
     }
 
-    .product-card {
-      background: white;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      padding: 15px;
-      text-align: center;
-      box-shadow: 0 0 10px rgba(0,0,0,0.05);
-      transition: transform 0.2s ease;
-    }
-
-    .product-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
-    }
-
-    .product-name {
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
-
-    .product-category {
-      font-size: 0.9em;
-      color: #666;
-    }
+    /* .product-card / .product-image / .overlay / .price / .product-name are
+       styled by style.css (shared with the rest of the site) so cards built
+       by productscript.js's createProductCard() look consistent here too. */
 
     .no-results {
       text-align: center;
@@ -57,49 +48,177 @@
 </head>
 <body>
 
-  <h1>Search Results for: <span id="searchQuery"></span></h1>
+  <header>
+    <div class="header-top">
+      <!-- Wrap in a form -->
+      <form id="searchForm" class="search-form">
+        <div class="search-wrapper">
+          <input type="text" id="searchInput" class="search-bar" placeholder="Search products..." />
+        </div>
+      </form>
 
-  <div id="resultsContainer"></div>
+      <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">Men's Wear</a></div>
 
+      <div class="button-container">
+        <div class="button-group">
+          <!-- Cart -->
+          <div class="dropdown-wrapper">
+            <div class="icon-button" id="cartToggle">
+              <i class="fas fa-shopping-cart"></i>
+              <span>Cart</span>
+            </div>
+
+            <!-- Cart Dropdown (hidden initially) -->
+            <div class="cart-dropdown" id="cartDropdown" style="display: none;">
+              <!-- Cart items will be dynamically added here -->
+              <div class="cart-items" id="cartItemsContainer">
+                <p style="text-align: center;">Cart is empty</p>
+              </div>
+              <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalPrice">Rs 0</span>
+              </div>
+              <button class="checkout-button" onclick="goToCheckout()">Ready to Checkout</button>
+            </div>
+          </div>
+
+          <!-- Wishlist (not implemented yet) -->
+          <div class="icon-button disabled-feature" data-tooltip="Coming soon" aria-disabled="true">
+            <i class="fas fa-heart"></i>
+            <span>Wishlist (Coming soon)</span>
+          </div>
+
+          <!-- Sign In Dropdown -->
+          <div class="dropdown-wrapper">
+            <div class="icon-button dropdown" id="userDropdownToggle" data-tooltip="Sign in or manage account">
+              <i class="fas fa-user"></i>
+              <i class="fas fa-chevron-down dropdown-icon"></i>
+            </div>
+
+            <!-- Dropdown Form -->
+            <div class="dropdown-form" id="dropdownForm" style="display: none;">
+              <!-- Login Form -->
+              <form id="loginForm">
+                <input type="text" name="username" placeholder="Username or Gmail" required>
+                <div class="password-field">
+                    <input type="password" name="password" placeholder="Password" id="loginPassword" required>
+                    <i class="fas fa-eye toggle-password" onclick="togglePassword('loginPassword', this)"></i>
+                </div>
+                <div class="form-message" id="loginMessage"></div> <!-- Feedback -->
+                <button type="submit">Log In</button>
+                <p class="switch-form">
+                 <a href="#" id="showForgot">Forgot Password?</a><br>
+                 Don't have an account? <a href="#" id="showSignup">Sign Up</a>
+                </p>
+            </form>
+
+              <!-- Signup Form (Hidden Initially) -->
+              <form id="signupForm" style="display: none;">
+                <input type="email" name="email" placeholder="Gmail" required>
+                <input type="text" name="username" placeholder="Username" required>
+                <div class="password-field">
+                    <input type="password" name="password" placeholder="Password" id="signupPassword" required>
+                    <i class="fas fa-eye toggle-password" onclick="togglePassword('signupPassword', this)"></i>
+                </div>
+                <div class="password-field">
+                    <input type="password" name="confirm_password" placeholder="Confirm Password" id="confirmPassword" required>
+                </div>
+                <div class="form-message" id="signupMessage"></div> <!-- Feedback -->
+                <button type="submit">Sign Up</button>
+                <p class="switch-form">Already have an account? <a href="#" id="showLogin">Log In</a></p>
+              </form>
+
+              <!-- Forgot Password Form (Hidden Initially) -->
+              <form id="forgotForm" style="display: none;">
+                <input type="email" name="forgot_email" placeholder="Enter your Gmail" required>
+                <div class="form-message" id="forgotMessage"></div>
+                <button type="submit">Send Reset Link</button>
+                <p class="switch-form"><a href="#" id="backToLogin">Back to Login</a></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav class="nav-bar"></nav>
+
+  <main class="search-results-page">
+    <h1>Search Results for: <span id="searchQuery"></span></h1>
+
+    <div id="resultsContainer"></div>
+  </main>
+
+  <div id="toast"></div>
+
+  <script>
+    function goToCheckout() {
+      window.location.href = "checkout.html";
+    }
+  </script>
+
+  <!-- Shared header/account/cart behavior (login, signup, search redirect, etc.) -->
+  <script src="script.js"></script>
+  <!-- Shared product catalog: keeps search results in sync with the real store data -->
+  <script src="productscript.js"></script>
   <script>
     // Step 1: Get the search query from URL
     const params = new URLSearchParams(window.location.search);
     const query = params.get("query");
-    document.getElementById("searchQuery").textContent = query;
-
-    // Step 2: Dummy product list (replace with fetch from backend later)
-    const allProducts = [
-      { name: "Red Shirt", category: "shirts" },
-      { name: "Black Pants", category: "pants" },
-      { name: "Formal Suit", category: "suits" },
-      { name: "Leather Wallet", category: "accessories" },
-      { name: "White Shirt", category: "shirts" },
-      { name: "Blue Jeans", category: "pants" },
-      { name: "Silk Tie", category: "accessories" }
-    ];
-
-    // Step 3: Filter products by query
-    const results = allProducts.filter(product =>
-      product.name.toLowerCase().includes(query.toLowerCase())
-    );
 
     const container = document.getElementById("resultsContainer");
 
-    if (results.length > 0) {
-      results.forEach(product => {
-        const card = document.createElement("div");
-        card.className = "product-card";
-
-        card.innerHTML = `
-          <div class="product-name">${product.name}</div>
-          <div class="product-category">${product.category}</div>
-        `;
-        container.appendChild(card);
-      });
+    // Guard against a missing/null ?query= so this page doesn't crash when
+    // visited directly (e.g. search_results.html with no query string).
+    if (!query || !query.trim()) {
+      document.getElementById("searchQuery").textContent = "";
+      container.innerHTML = `<div class="no-results">Please enter a search term.</div>`;
     } else {
-      container.innerHTML = `<div class="no-results">No products found for "${query}".</div>`;
+      document.getElementById("searchQuery").textContent = query;
+
+      // Step 2: Filter the real product catalog (shared with productscript.js)
+      // instead of a disconnected dummy list.
+      const normalizedQuery = query.toLowerCase();
+      const results = products.filter(product =>
+        product.name.toLowerCase().includes(normalizedQuery) ||
+        product.category.toLowerCase().includes(normalizedQuery)
+      );
+
+      if (results.length > 0) {
+        results.forEach(product => {
+          // Reuse the same card builder used across the site so matches are
+          // real, clickable links to product_detail.html?id=<id>.
+          const card = createProductCard(product);
+          container.appendChild(card);
+        });
+      } else {
+        container.innerHTML = `<div class="no-results">No products found for "${query}".</div>`;
+      }
     }
   </script>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <a href="index.html" class="footer-logo-link">Men's Wear</a>
+      </div>
+      <div class="footer-links">
+        <span class="footer-link-disabled" aria-disabled="true">About Us (Coming soon)</span>
+        <span class="footer-link-disabled" aria-disabled="true">Terms &amp; Conditions (Coming soon)</span>
+        <a href="#">Contact: 03272399349</a>
+      </div>
+      <div class="footer-social">
+        <a href="https://www.facebook.com" class="social-icon"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.twitter.com" class="social-icon"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.instagram.com" class="social-icon"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Men's Wear. All rights reserved.</p>
+    </div>
+  </footer>
 
 </body>
 </html>

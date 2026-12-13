@@ -67,12 +67,27 @@ window.addEventListener("DOMContentLoaded", function () {
     .then(res => res.json())
     .then(data => {
       if (data.loggedIn) {
-        document.getElementById("dropdownForm").innerHTML = `
-          <div class="logged-in-info">
-            <p>Welcome, ${data.username}</p>
-            <button onclick="logout()">Logout</button>
-          </div>
-        `;
+        // SEC-1: build the "Welcome" UI with safe DOM APIs (textContent)
+        // instead of innerHTML, so a username can never execute as markup
+        // even if a malicious value somehow already exists in the DB.
+        const dropdownForm = document.getElementById("dropdownForm");
+        dropdownForm.innerHTML = "";
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "logged-in-info";
+
+        const welcome = document.createElement("p");
+        welcome.textContent = `Welcome, ${data.username}`;
+
+        const logoutBtn = document.createElement("button");
+        logoutBtn.type = "button";
+        logoutBtn.textContent = "Logout";
+        logoutBtn.addEventListener("click", logout);
+
+        wrapper.appendChild(welcome);
+        wrapper.appendChild(logoutBtn);
+        dropdownForm.appendChild(wrapper);
+
         document.getElementById("userDropdownToggle").classList.add("logged-in");
       }
     });

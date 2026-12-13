@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
   <title>Checkout</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="checkout.css">
@@ -10,20 +11,27 @@
 <body>
   <div class="checkout-page">
     <h2>Checkout</h2>
-    
-    <div id="checkout-items" class="checkout-items"></div>
 
-    <div class="checkout-summary">
-        <p><strong>Total:</strong> Rs <span id="cartTotalPrice">0</span> <span id="cartTaxInfo" style="font-weight: normal; font-size: 0.9em;"></span></p>
+    <!-- Shown while we verify the session, and if the user turns out to be logged out. -->
+    <div id="checkout-auth-status" class="checkout-auth-status">Checking your session&hellip;</div>
+
+    <div id="checkout-content" style="display:none;">
+      <div id="checkout-items" class="checkout-items"></div>
+
+      <div class="checkout-summary">
+          <p><strong>Total:</strong> Rs <span id="cartTotalPrice">0</span> <span id="cartTaxInfo" style="font-weight: normal; font-size: 0.9em;"></span></p>
+      </div>
+
+      <form id="checkout-form">
+        <h3>Shipping Details</h3>
+        <input type="text" id="fullName" name="full_name" placeholder="Full Name" required>
+        <input type="text" id="address" name="address" placeholder="Address" required>
+        <input type="tel" id="phone" name="phone" placeholder="Phone Number" required
+               pattern="[0-9+\-\s]{7,15}" minlength="7" maxlength="15"
+               title="Enter a valid phone number (7-15 digits, may include +, - or spaces)">
+        <button type="submit" id="placeOrderBtn" class="checkout-button" disabled>Place Order</button>
+      </form>
     </div>
-
-    <form id="checkout-form">
-      <h3>Shipping Details</h3>
-      <input type="text" placeholder="Full Name" required>
-      <input type="text" placeholder="Address" required>
-      <input type="tel" placeholder="Phone Number" required>
-      <button type="submit" class="checkout-button">Place Order</button>
-    </form>
   </div>
 
   <script src="checkout.js"></script>

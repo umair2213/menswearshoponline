@@ -105,6 +105,24 @@ button[type="submit"]:hover {
   background-color: #43a047;
 }
 
+/* Auth gate */
+.checkout-auth-status {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 16px 20px;
+  background-color: #fff3cd;
+  border: 1px solid #ffe69c;
+  border-radius: 6px;
+  color: #664d03;
+  text-align: center;
+  font-size: 15px;
+}
+
+button[type="submit"]:disabled {
+  background-color: #a5d6a7;
+  cursor: not-allowed;
+}
+
 /* Responsive */
 @media (max-width: 600px) {
   .checkout-item {

@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="stylesheet" href="productindex.css" />
   <link rel="stylesheet" href="form_style.css" />
+  <!-- Shared header/nav styling (single source of truth across all pages; this
+       used to independently redefine the header here with a green background). -->
+  <link rel="stylesheet" href="header.css" />
   <link
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     rel="stylesheet"
@@ -53,10 +57,10 @@
             </div>
           </div>
 
-          <!-- Wishlist -->
-          <div class="icon-button" data-tooltip="View your wishlist">
+          <!-- Wishlist (not implemented yet) -->
+          <div class="icon-button disabled-feature" data-tooltip="Coming soon" aria-disabled="true">
             <i class="fas fa-heart"></i>
-            <span>Wishlist</span>
+            <span>Wishlist (Coming soon)</span>
           </div>
 
           <!-- Sign In Dropdown -->
@@ -175,7 +179,6 @@
           <button
             id="addToCartBtn"
             class="add-to-cart-btn"
-            onclick="addToCart()"
             disabled
           >
             Add to Cart
@@ -198,22 +201,25 @@
   <!-- Scripts -->
   <script src="script.js"></script>
   <script src="productscript.js"></script>
-  <script src="cart.js"></script>
-  <script src="checkout.js"></script>
+  <!-- checkout.js was wrongly included here: it runs an unconditional
+       DOMContentLoaded auth check meant only for checkout.html, which was
+       silently redirecting every logged-out visitor off this page to
+       index.html after ~800ms. None of checkout.js's functions are used on
+       this page (goToCheckout() below is a separate, local function). -->
   <script>
     function goToCheckout() {
       window.location.href = "checkout.html";
     }
   </script>
-</body>
-<footer class="footer">
+
+  <footer class="footer">
     <div class="footer-content">
         <div class="footer-logo">
             <a href="index.html" class="footer-logo-link">Men's Wear</a>
         </div>
         <div class="footer-links">
-            <a href="#">About Us</a>
-            <a href="#">Terms & Conditions</a>
+            <span class="footer-link-disabled" aria-disabled="true">About Us (Coming soon)</span>
+            <span class="footer-link-disabled" aria-disabled="true">Terms &amp; Conditions (Coming soon)</span>
             <a href="#">Contact: 03272399349</a>
         </div>
         <div class="footer-social">
@@ -225,5 +231,6 @@
     <div class="footer-bottom">
         <p>&copy; 2025 Men's Wear. All rights reserved.</p>
     </div>
-</footer>
+  </footer>
+</body>
 </html>

@@ -3,17 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
     <title>All Categories</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="form_style.css">
     <!-- <link rel="stylesheet" href="productindex.css"> -->
+    <!-- Shared header/nav styling (single source of truth across all pages) -->
+    <link rel="stylesheet" href="header.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
 
     <header>
         <div class="header-top">
-            <input type="text" class="search-bar" placeholder="Search products..." />
+            <form id="searchForm" class="search-form">
+              <div class="search-wrapper">
+                <input type="text" id="searchInput" class="search-bar" placeholder="Search products..." />
+              </div>
+            </form>
             <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">Men's Wear</a></div>
 
             <div class="button-container">
@@ -37,7 +44,7 @@
                             <button class="checkout-button" onclick="goToCheckout()">Ready to Checkout</button>
                         </div>
                         </div>
-                    <div class="icon-button"><i class="fas fa-heart"></i><span>Wishlist</span></div>
+                    <div class="icon-button disabled-feature" data-tooltip="Coming soon" aria-disabled="true"><i class="fas fa-heart"></i><span>Wishlist (Coming soon)</span></div>
 
                     <div class="dropdown-wrapper">
                         <div class="icon-button dropdown" id="userDropdownToggle">
@@ -97,16 +104,18 @@
         </div>
     </header>
 
-    <div class="category-buttons" style="text-align:center; margin-top: 20px;">
-        <button onclick="filterCategory('shirts')">Shirts</button>
-        <button onclick="filterCategory('pants')">Pants</button>
-        <button onclick="filterCategory('suits')">Suits</button>
-        <button onclick="filterCategory('accessories')">Accessories</button>
+    <div class="category-filter-row">
+        <div class="category-buttons">
+            <button onclick="filterCategory('shirts')">Shirts</button>
+            <button onclick="filterCategory('pants')">Pants</button>
+            <button onclick="filterCategory('suits')">Suits</button>
+            <button onclick="filterCategory('accessories')">Accessories</button>
+        </div>
+        <select id="priceSort" onchange="sortProducts()">
+            <option value="asc">Price: Low to High</option>
+            <option value="desc">Price: High to Low</option>
+        </select>
     </div>
-    <select id="priceSort" onchange="sortProducts()">
-    <option value="asc">Price: Low to High</option>
-    <option value="desc">Price: High to Low</option>
-</select>
 
 
     <section class="product-category">
@@ -118,16 +127,15 @@
 
     <script src="script.js"></script>
     <script src="productscript.js"></script>
-    <script src="cart.js"></script>
-</body>
-<footer class="footer">
+
+    <footer class="footer">
     <div class="footer-content">
         <div class="footer-logo">
             <a href="index.html" class="footer-logo-link">Men's Wear</a>
         </div>
         <div class="footer-links">
-            <a href="#">About Us</a>
-            <a href="#">Terms & Conditions</a>
+            <span class="footer-link-disabled" aria-disabled="true">About Us (Coming soon)</span>
+            <span class="footer-link-disabled" aria-disabled="true">Terms &amp; Conditions (Coming soon)</span>
             <a href="#">Contact: 03272399349</a>
         </div>
         <div class="footer-social">
@@ -139,5 +147,6 @@
     <div class="footer-bottom">
         <p>&copy; 2025 Men's Wear. All rights reserved.</p>
     </div>
-</footer>
+    </footer>
+</body>
 </html>

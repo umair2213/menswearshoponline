@@ -1,17 +1,19 @@
 // Unified product data (merged all products)
+// stock_qty mirrors the seed data in schema.sql's `products` table so the UI
+// and the DB agree on what's actually available.
 const products = [
-    { id: 1, name: "Formal White Shirt", price: 1200, image: "products/shirts/s1.jpg", category: "shirts", description: "Formal white shirt for office and events.", sizes: ["S", "M", "L"] },
-    { id: 2, name: "Black Casual Shirt", price: 1000, image: "products/shirts/s2.jpg", category: "shirts", description: "Black casual shirt, perfect for outings.", sizes: ["S", "M", "L", "XL"] },
-    { id: 3, name: "Printed Shirt", price: 950, image: "products/shirts/s3.jpg", category: "shirts", description: "Stylish printed shirt with soft fabric.", sizes: ["S", "M", "L"] },
-    { id: 4, name: "Blue Denim Jeans", price: 1500, image: "products/pants/p1.jpg", category: "pants", description: "Comfortable blue denim jeans.", sizes: ["M", "L", "XL"] },
-    { id: 5, name: "Slim Fit Trousers", price: 1400, image: "products/pants/p2.jpg", category: "pants", description: "Slim fit trousers, formal and casual.", sizes: ["M", "L"] },
-    { id: 6, name: "Cotton Pants", price: 1250, image: "products/pants/p3.jpg", category: "pants", description: "Soft cotton pants for everyday wear.", sizes: ["S", "M", "L"] },
-    { id: 7, name: "Formal Suit Grey", price: 4200, image: "products/suits/st1.jpg", category: "suits", description: "Elegant grey formal suit.", sizes: ["M", "L", "XL"] },
-    { id: 8, name: "Classic Black Suit", price: 4800, image: "products/suits/st2.jpg", category: "suits", description: "Classic black suit for special occasions.", sizes: ["M", "L"] },
-    { id: 9, name: "Navy Blue Suit", price: 4500, image: "products/suits/st3.jpg", category: "suits", description: "Navy blue suit with a modern cut.", sizes: ["S", "M", "L"] },
-    { id: 10, name: "Leather Belt", price: 700, image: "products/accessories/a1.jpg", category: "accessories", description: "Genuine leather belt.", sizes: [] },
-    { id: 11, name: "Men's Watch", price: 2000, image: "products/accessories/a2.jpg", category: "accessories", description: "Elegant men's wristwatch.", sizes: [] },
-    { id: 12, name: "Stylish Cap", price: 500, image: "products/accessories/a3.jpg", category: "accessories", description: "Casual stylish cap.", sizes: [] },
+    { id: 1, name: "Formal White Shirt", price: 1200, image: "products/shirts/s1.jpg", category: "shirts", description: "Formal white shirt for office and events.", sizes: ["S", "M", "L"], stock_qty: 25 },
+    { id: 2, name: "Black Casual Shirt", price: 1000, image: "products/shirts/s2.jpg", category: "shirts", description: "Black casual shirt, perfect for outings.", sizes: ["S", "M", "L", "XL"], stock_qty: 30 },
+    { id: 3, name: "Printed Shirt", price: 950, image: "products/shirts/s3.jpg", category: "shirts", description: "Stylish printed shirt with soft fabric.", sizes: ["S", "M", "L"], stock_qty: 20 },
+    { id: 4, name: "Blue Denim Jeans", price: 1500, image: "products/pants/p1.jpg", category: "pants", description: "Comfortable blue denim jeans.", sizes: ["M", "L", "XL"], stock_qty: 15 },
+    { id: 5, name: "Slim Fit Trousers", price: 1400, image: "products/pants/p2.jpg", category: "pants", description: "Slim fit trousers, formal and casual.", sizes: ["M", "L"], stock_qty: 18 },
+    { id: 6, name: "Cotton Pants", price: 1250, image: "products/pants/p3.jpg", category: "pants", description: "Soft cotton pants for everyday wear.", sizes: ["S", "M", "L"], stock_qty: 22 },
+    { id: 7, name: "Formal Suit Grey", price: 4200, image: "products/suits/st1.jpg", category: "suits", description: "Elegant grey formal suit.", sizes: ["M", "L", "XL"], stock_qty: 8 },
+    { id: 8, name: "Classic Black Suit", price: 4800, image: "products/suits/st2.jpg", category: "suits", description: "Classic black suit for special occasions.", sizes: ["M", "L"], stock_qty: 6 },
+    { id: 9, name: "Navy Blue Suit", price: 4500, image: "products/suits/st3.jpg", category: "suits", description: "Navy blue suit with a modern cut.", sizes: ["S", "M", "L"], stock_qty: 10 },
+    { id: 10, name: "Leather Belt", price: 700, image: "products/accessories/a1.jpg", category: "accessories", description: "Genuine leather belt.", sizes: [], stock_qty: 50 },
+    { id: 11, name: "Men's Watch", price: 2000, image: "products/accessories/a2.jpg", category: "accessories", description: "Elegant men's wristwatch.", sizes: [], stock_qty: 12 },
+    { id: 12, name: "Stylish Cap", price: 500, image: "products/accessories/a3.jpg", category: "accessories", description: "Casual stylish cap.", sizes: [], stock_qty: 40 },
 ];
 
 // Utility: Get query param
@@ -102,8 +104,9 @@ function loadProductDetails() {
             return;
         }
 
-        addToCart(product, selectedSize);
-        alert("Product added to cart!");
+        if (addToCart(product, selectedSize)) {
+            alert("Product added to cart!");
+        }
     });
 
     const similarContainer = document.querySelector('.similar-products .product-container');
@@ -198,21 +201,33 @@ function addToCart(product, selectedSize = null) {
         item => item.id === product.id && item.size === selectedSize
     );
 
+    const maxQty = typeof product.stock_qty === "number" ? product.stock_qty : Infinity;
+
     if (existingIndex !== -1) {
+        if (cart[existingIndex].quantity >= maxQty) {
+            alert(`Only ${maxQty} of "${product.name}" available in stock.`);
+            return false;
+        }
         cart[existingIndex].quantity += 1;
     } else {
+        if (maxQty <= 0) {
+            alert(`"${product.name}" is out of stock.`);
+            return false;
+        }
         cart.push({
             id: product.id,
             name: product.name,
             price: product.price,
             image: product.image,
             size: selectedSize,
-            quantity: 1
+            quantity: 1,
+            stock_qty: product.stock_qty
         });
     }
 
     localStorage.setItem("cart", JSON.stringify(cart));
     updateCartDropdown();
+    return true;
 }
 
 // Remove from Cart
